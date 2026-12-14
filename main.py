@@ -32,6 +32,7 @@ def check_line(line: str) -> None:
     assert 1 <= len(line) <= 200, "must fit the 1-200 character gate"
     assert line.strip(), "must not be only whitespace"
     assert "  " not in line, "no double spaces"
+    assert all(ch.isprintable() for ch in line), "no control characters"
     assert len(line.encode("utf-8")) <= 200, "UTF-8 form fits the gate"
     # The joke's anchors: the concrete alarm detail, the paradox,
     # and the fire/rehire ending. Keep all three if ever edited.
